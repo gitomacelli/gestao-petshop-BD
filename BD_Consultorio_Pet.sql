@@ -1,3 +1,7 @@
+CREATE DATABASE consultorio_pet;
+
+USE consultorio_pet;
+
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS Vacina;
 DROP TABLE IF EXISTS CartaoVacinacao;
@@ -292,7 +296,7 @@ COMMIT;
 -- 5) Inserir um novo pet + cartão de vacinação em transação 
 START TRANSACTION;
 INSERT INTO Pet (id_tutor, nome, especie, raca, sexo, data_nascimento)
-VALUES (1, 'Luna', 'Cachorro', 'Poodle', 'F', '2025-10-2');
+VALUES (1, 'Luna', 'Cachorro', 'Poodle', 'F', '2025-10-02');
 SET @last_pet_id = LAST_INSERT_ID();
 INSERT INTO Cachorro (id_pet, porte) VALUES (@last_pet_id, 'Pequeno');
 INSERT INTO CartaoVacinacao (id_pet, num_cartao, data_emissao) 
